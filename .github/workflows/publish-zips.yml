@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Decode zip files
         run: |
+          mkdir -p _b64/d/da34db4962f6943867abbe14
+          cat _b64/pm-part.00 _b64/pm-part.01 > _b64/d/da34db4962f6943867abbe14/pm-review-ppt.zip.b64
           for f in $(find _b64 -name '*.b64'); do
             out="${f#_b64/}"
             out="${out%.b64}"
